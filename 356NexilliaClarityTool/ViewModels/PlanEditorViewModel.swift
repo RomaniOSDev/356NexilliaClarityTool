@@ -44,6 +44,41 @@ final class PlanEditorViewModel: ObservableObject {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    /// Plain-text export of the current draft for Messages / Notes / Mail.
+    func shareText(linkedLessonTitle: String? = nil) -> String {
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let body = descriptionText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let tags = TagParser.parse(tagsText)
+        let reminder = Self.shareDateFormatter.string(from: reminderDate)
+
+        var lines: [String] = [
+            trimmedTitle.isEmpty ? "Untitled plan" : trimmedTitle,
+            "Subject: \(subject.rawValue)",
+            "Reminder: \(reminder)",
+        ]
+        if needsRevision {
+            lines.append("Needs revision: yes")
+        }
+        if let linkedLessonTitle, !linkedLessonTitle.isEmpty {
+            lines.append("Linked lesson: \(linkedLessonTitle)")
+        }
+        if !tags.isEmpty {
+            lines.append("Tags: \(TagParser.joined(tags))")
+        }
+        if !body.isEmpty {
+            lines.append("")
+            lines.append(body)
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    private static let shareDateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .short
+        return formatter
+    }()
+
     func applyLinkedLesson(_ lesson: TaggedLesson?) {
         if let lesson {
             linkedLessonId = lesson.id
