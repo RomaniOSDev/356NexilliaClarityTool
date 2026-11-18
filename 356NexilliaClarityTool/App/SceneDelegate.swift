@@ -1,5 +1,6 @@
 import UIKit
 import SwiftUI
+import RioSetupKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate, UIGestureRecognizerDelegate {
     var window: UIWindow?
@@ -7,7 +8,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate, UIGestureRecognizerDele
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
-        window?.rootViewController = UIHostingController(rootView: ContentView())
+        window?.rootViewController = RioSetup.makeRootViewController { ContentView() }
         window?.makeKeyAndVisible()
         installKeyboardDismissTap()
     }
