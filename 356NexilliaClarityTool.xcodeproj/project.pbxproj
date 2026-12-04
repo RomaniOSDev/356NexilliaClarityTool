@@ -13,18 +13,20 @@
 		0A1143C82C54E3110D21B223 /* BoardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 603786287CB3746DE2ABE5F1 /* BoardViewModel.swift */; };
 		0B5AC4FF75809AEFCB93EC71 /* PlanEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1031F2C94F2A3C87405C4613 /* PlanEditorViewModel.swift */; };
 		0C2CCB758781A8D109249707 /* TornPaperBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9605454DB2DDA52D8861F1 /* TornPaperBanner.swift */; };
+		17A3432BC9212034EF0ED0ED /* SetupTrackingPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79E5139BB1957A40FC906C6 /* SetupTrackingPrompt.swift */; };
 		187388F0C60E841450B9BA58 /* GlowFillButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28DDA184A24083949080551 /* GlowFillButton.swift */; };
 		1B95E3B7B23B260B9AE844E4 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB64DC39F1EE29AE6D8648E5 /* AppDelegate.swift */; };
 		1E9217D4A6E6C17830A0FB35 /* LessonSnap.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4A5133029F5C26D1B5BFC1 /* LessonSnap.swift */; };
 		213A84975B6C7D8E9F0A1B2C /* WeekAgendaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102973864A5B6C7D8E9F0A1B /* WeekAgendaView.swift */; };
 		217D4ACE87EE25C75AA4DCD6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BFD4BB9B1E8BEE5683D1B02D /* Assets.xcassets */; };
 		253A34900540568D5217301E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 897D162AC5F9F1571D43FFFB /* PrivacyInfo.xcprivacy */; };
-		29040F6F0433B78F7D9FC418 /* RioSetupKit in Frameworks */ = {isa = PBXBuildFile; productRef = 78A9358E3BB51004D01482F3 /* RioSetupKit */; };
 		2B16EBE59C33700380BCE57E /* LessonPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D26DBF4C361996C4F088FD5 /* LessonPlan.swift */; };
 		435CA6B97D8E9F0A1B2C3D4E /* ArchiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324B95A86C7D8E9F0A1B2C3D /* ArchiveView.swift */; };
 		48384E7BF821DBCF77CD99A0 /* UnderlineTabStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C61F46816847D4C14929EB /* UnderlineTabStrip.swift */; };
 		5A048A5962D239BE0A1D024E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D1FC7E20CAFB535E6B1E9F /* SettingsView.swift */; };
 		5F483FE243A8BFDA46749CA0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E58D1CAB2A94B1151C8EE95 /* ContentView.swift */; };
+		61E3272C10BB97D5B668D419 /* LaunchSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26CB7352C9F83E33DB695D1E /* LaunchSessionStore.swift */; };
+		672A062E863D332592AF60AE /* AppsFlyerLib-Static in Frameworks */ = {isa = PBXBuildFile; productRef = 30F0CFDF6E0AD45B1363AB53 /* AppsFlyerLib-Static */; };
 		6A91D3F0B84E4157BF26D993 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F8A1C2E9B7D3046AE15C882 /* StatsView.swift */; };
 		7314E498BF718ECC7B6B7BAE /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1703E06A33CC3CFC7CAEC0DF /* SceneDelegate.swift */; };
 		7926313C7F6359FF694E35FB /* ScreenBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFFC4935D79E9546B6EC94DB /* ScreenBackdrop.swift */; };
@@ -37,6 +39,9 @@
 		916D48A3F086E341126267F4 /* SnapsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 414C4549D9D015ECCE200AE7 /* SnapsView.swift */; };
 		96AE7C588D853F768CB9478F /* EmptyPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 182F7F338F46EB3DA3B3D3F3 /* EmptyPlaceholder.swift */; };
 		9DA40613FB17B48BF36A1D37 /* RosterSearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C93F502EA06A37AE2590C26 /* RosterSearchBar.swift */; };
+		A0401319FEB2F9334236766E /* SetupResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EE5EA8566E54BF4EDE6BE65 /* SetupResolver.swift */; };
+		A18B253DAA6A438BBE9F83FE /* RemoteEntryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709C87259E922E9DA0C8E8C4 /* RemoteEntryProbe.swift */; };
+		A33703828CDD03FB87764B50 /* WebDocumentSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BEACEC4B0F2E18D64333CD9 /* WebDocumentSurfaceView.swift */; };
 		A68CAB057AB710617E2B7FC7 /* SnapEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1353E585B450A2D02729900 /* SnapEditorViewModel.swift */; };
 		B26E8581725E590A82BC83C6 /* WorksheetField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920209A0FA788E61501CDB9A /* WorksheetField.swift */; };
 		B5653817FD2B05A18AB53A1F /* SnapEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4D4F96AF3F23AF861A2FA9 /* SnapEditorView.swift */; };
@@ -48,15 +53,15 @@
 		CDF79DDD0AB2BE3145902716 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0675BAD20A1E192F9155AFD /* LaunchScreen.storyboard */; };
 		D1EC4F53061728394A5D6E7F /* LessonTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DB3E42F5061728394C5D6E /* LessonTimer.swift */; };
 		D6D5DF3618023F48AB6EE331 /* SyllabusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACF18FC0488A096151B12D8 /* SyllabusView.swift */; };
-		D6E1DCAB0B31F75404B23A10 /* RioSetupConfiguration+App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28352970B5DD2579B5AB46D8 /* RioSetupConfiguration+App.swift */; };
 		E3EE656ABDEF5EC83AB3A0AF /* LayeredSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD2D8ADABBD5EFB3AC24393 /* LayeredSurface.swift */; };
 		F308617528394A5C6D7E8091 /* UndoBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FD50641728394B5C6E7F80 /* UndoBanner.swift */; };
 		F42B2E7F92D3A46E0C4939F4 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34D8A1C9D7A21AED680C2871 /* DataStore.swift */; };
 		F5033A39A1CBD9B4B940339A /* PlanEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DF65C8D2B54B8E868B60FA2 /* PlanEditorView.swift */; };
-		FC1C064BD7808419FA145355 /* RioSetupSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A852D83F00BBD8383CAD909F /* RioSetupSecrets.swift */; };
+		FD421DB1430D7616C1429222 /* SetupAppsFlyer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D43ABF4ADCB33D36ACC6E48 /* SetupAppsFlyer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0BEACEC4B0F2E18D64333CD9 /* WebDocumentSurfaceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WebDocumentSurfaceView.swift; sourceTree = "<group>"; };
 		102973864A5B6C7D8E9F0A1B /* WeekAgendaView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WeekAgendaView.swift; sourceTree = "<group>"; };
 		1031F2C94F2A3C87405C4613 /* PlanEditorViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlanEditorViewModel.swift; sourceTree = "<group>"; };
 		154E595FD575CD2AA9CACCFE /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -64,7 +69,7 @@
 		182F7F338F46EB3DA3B3D3F3 /* EmptyPlaceholder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EmptyPlaceholder.swift; sourceTree = "<group>"; };
 		1F7A6479217538B45E983579 /* SubjectChip.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SubjectChip.swift; sourceTree = "<group>"; };
 		25CBED0E670B81FDF874F8C3 /* Pods_356NexilliaClarityTool.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_356NexilliaClarityTool.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		28352970B5DD2579B5AB46D8 /* RioSetupConfiguration+App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "RioSetupConfiguration+App.swift"; sourceTree = "<group>"; };
+		26CB7352C9F83E33DB695D1E /* LaunchSessionStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LaunchSessionStore.swift; sourceTree = "<group>"; };
 		28EFAC19385EF13341E7EE3D /* LessonEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonEditorView.swift; sourceTree = "<group>"; };
 		2CD2D8ADABBD5EFB3AC24393 /* LayeredSurface.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LayeredSurface.swift; sourceTree = "<group>"; };
 		2DF65C8D2B54B8E868B60FA2 /* PlanEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlanEditorView.swift; sourceTree = "<group>"; };
@@ -84,6 +89,8 @@
 		603786287CB3746DE2ABE5F1 /* BoardViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BoardViewModel.swift; sourceTree = "<group>"; };
 		6B4D4F96AF3F23AF861A2FA9 /* SnapEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnapEditorView.swift; sourceTree = "<group>"; };
 		6FC0224E599180CCDCE9FE22 /* 356NexilliaClarityTool.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 356NexilliaClarityTool.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		709C87259E922E9DA0C8E8C4 /* RemoteEntryProbe.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RemoteEntryProbe.swift; sourceTree = "<group>"; };
+		7D43ABF4ADCB33D36ACC6E48 /* SetupAppsFlyer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupAppsFlyer.swift; sourceTree = "<group>"; };
 		7DEE032202A0865435803239 /* LessonEditorViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonEditorViewModel.swift; sourceTree = "<group>"; };
 		897D162AC5F9F1571D43FFFB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8C93F502EA06A37AE2590C26 /* RosterSearchBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RosterSearchBar.swift; sourceTree = "<group>"; };
@@ -91,7 +98,7 @@
 		91344BB0E46364CC7C4F3BF7 /* RuledNotebookCanvas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RuledNotebookCanvas.swift; sourceTree = "<group>"; };
 		920209A0FA788E61501CDB9A /* WorksheetField.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorksheetField.swift; sourceTree = "<group>"; };
 		9D200467889E73734E8216CE /* PlansView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlansView.swift; sourceTree = "<group>"; };
-		A852D83F00BBD8383CAD909F /* RioSetupSecrets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RioSetupSecrets.swift; sourceTree = "<group>"; };
+		9EE5EA8566E54BF4EDE6BE65 /* SetupResolver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupResolver.swift; sourceTree = "<group>"; };
 		A8B91C20D3E4F5061728394A /* ReminderScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
 		AD4A5133029F5C26D1B5BFC1 /* LessonSnap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonSnap.swift; sourceTree = "<group>"; };
 		B1C61F46816847D4C14929EB /* UnderlineTabStrip.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UnderlineTabStrip.swift; sourceTree = "<group>"; };
@@ -100,6 +107,7 @@
 		C0675BAD20A1E192F9155AFD /* LaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		C0DB3E42F5061728394C5D6E /* LessonTimer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonTimer.swift; sourceTree = "<group>"; };
 		C1353E585B450A2D02729900 /* SnapEditorViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnapEditorViewModel.swift; sourceTree = "<group>"; };
+		C79E5139BB1957A40FC906C6 /* SetupTrackingPrompt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetupTrackingPrompt.swift; sourceTree = "<group>"; };
 		CB64DC39F1EE29AE6D8648E5 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		CC65B57E4E90D89CD9B0C103 /* Pods-356NexilliaClarityTool.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-356NexilliaClarityTool.release.xcconfig"; path = "Target Support Files/Pods-356NexilliaClarityTool/Pods-356NexilliaClarityTool.release.xcconfig"; sourceTree = "<group>"; };
 		CFFC4935D79E9546B6EC94DB /* ScreenBackdrop.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenBackdrop.swift; sourceTree = "<group>"; };
@@ -116,7 +124,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				29040F6F0433B78F7D9FC418 /* RioSetupKit in Frameworks */,
+				672A062E863D332592AF60AE /* AppsFlyerLib-Static in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -146,7 +154,6 @@
 			children = (
 				CB64DC39F1EE29AE6D8648E5 /* AppDelegate.swift */,
 				1703E06A33CC3CFC7CAEC0DF /* SceneDelegate.swift */,
-				56012DCE1CDDBC2576EEA528 /* RioSetup */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -167,15 +174,6 @@
 				8E58D1CAB2A94B1151C8EE95 /* ContentView.swift */,
 			);
 			path = Views;
-			sourceTree = "<group>";
-		};
-		56012DCE1CDDBC2576EEA528 /* RioSetup */ = {
-			isa = PBXGroup;
-			children = (
-				28352970B5DD2579B5AB46D8 /* RioSetupConfiguration+App.swift */,
-				A852D83F00BBD8383CAD909F /* RioSetupSecrets.swift */,
-			);
-			path = RioSetup;
 			sourceTree = "<group>";
 		};
 		5698EBEA28900DF19FAC0FA8 /* Models */ = {
@@ -246,9 +244,23 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		C43C80EB0F7CEED4F8FB5CF2 /* setup */ = {
+			isa = PBXGroup;
+			children = (
+				7D43ABF4ADCB33D36ACC6E48 /* SetupAppsFlyer.swift */,
+				C79E5139BB1957A40FC906C6 /* SetupTrackingPrompt.swift */,
+				9EE5EA8566E54BF4EDE6BE65 /* SetupResolver.swift */,
+				709C87259E922E9DA0C8E8C4 /* RemoteEntryProbe.swift */,
+				26CB7352C9F83E33DB695D1E /* LaunchSessionStore.swift */,
+				0BEACEC4B0F2E18D64333CD9 /* WebDocumentSurfaceView.swift */,
+			);
+			path = setup;
+			sourceTree = "<group>";
+		};
 		D3022B46D8B338C253BE4F94 /* 356NexilliaClarityTool */ = {
 			isa = PBXGroup;
 			children = (
+				C43C80EB0F7CEED4F8FB5CF2 /* setup */,
 				330EE8FBCDF4C3ACE906E13E /* App */,
 				41EBD9DEEB9410BE7C22F9CE /* Views */,
 				5BF6C7C86D69E7A979605681 /* ViewModels */,
@@ -319,7 +331,7 @@
 			);
 			name = 356NexilliaClarityTool;
 			packageProductDependencies = (
-				78A9358E3BB51004D01482F3 /* RioSetupKit */,
+				30F0CFDF6E0AD45B1363AB53 /* AppsFlyerLib-Static */,
 			);
 			productName = 356NexilliaClarityTool;
 			productReference = 6FC0224E599180CCDCE9FE22 /* 356NexilliaClarityTool.app */;
@@ -344,7 +356,7 @@
 			);
 			mainGroup = 2559D769B7439754756FF527;
 			packageReferences = (
-				231F42AA5B95DBEBD20FE6C8 /* XCLocalSwiftPackageReference "Packages/RioSetupKit" */,
+				0FE22F7C09B41633313539EC /* XCRemoteSwiftPackageReference "AppsFlyerFramework-Static" */,
 			);
 			productRefGroup = 8EB72717730FD7913403A32D /* Products */;
 			projectDirPath = "";
@@ -398,8 +410,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FC1C064BD7808419FA145355 /* RioSetupSecrets.swift in Sources */,
-				D6E1DCAB0B31F75404B23A10 /* RioSetupConfiguration+App.swift in Sources */,
+				FD421DB1430D7616C1429222 /* SetupAppsFlyer.swift in Sources */,
+				17A3432BC9212034EF0ED0ED /* SetupTrackingPrompt.swift in Sources */,
+				A0401319FEB2F9334236766E /* SetupResolver.swift in Sources */,
+				A18B253DAA6A438BBE9F83FE /* RemoteEntryProbe.swift in Sources */,
+				61E3272C10BB97D5B668D419 /* LaunchSessionStore.swift in Sources */,
+				A33703828CDD03FB87764B50 /* WebDocumentSurfaceView.swift in Sources */,
 				1B95E3B7B23B260B9AE844E4 /* AppDelegate.swift in Sources */,
 				7314E498BF718ECC7B6B7BAE /* SceneDelegate.swift in Sources */,
 				5F483FE243A8BFDA46749CA0 /* ContentView.swift in Sources */,
@@ -535,7 +551,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bak.n3xcl4rt9l;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -627,7 +643,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.bak.n3xcl4rt9l;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -662,18 +678,22 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		231F42AA5B95DBEBD20FE6C8 /* XCLocalSwiftPackageReference "Packages/RioSetupKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/RioSetupKit;
+/* Begin XCRemoteSwiftPackageReference section */
+		0FE22F7C09B41633313539EC /* XCRemoteSwiftPackageReference "AppsFlyerFramework-Static" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework-Static";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.0.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		78A9358E3BB51004D01482F3 /* RioSetupKit */ = {
+		30F0CFDF6E0AD45B1363AB53 /* AppsFlyerLib-Static */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 231F42AA5B95DBEBD20FE6C8 /* XCLocalSwiftPackageReference "Packages/RioSetupKit" */;
-			productName = RioSetupKit;
+			package = 0FE22F7C09B41633313539EC /* XCRemoteSwiftPackageReference "AppsFlyerFramework-Static" */;
+			productName = "AppsFlyerLib-Static";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,5 +1,5 @@
 //
-//  RioSetupAppsFlyer.swift
+//  SetupAppsFlyer.swift
 //
 
 import AdSupport
@@ -7,75 +7,57 @@ import AppsFlyerLib
 import AppTrackingTransparency
 import Foundation
 
-// MARK: - AppsFlyer conversion delegate
-
-/// Forwards AppsFlyer conversion callbacks to the entry URL builder.
-final class RioSetupConversionListener: NSObject, AppsFlyerLibDelegate {
-    private let entry: RioSetupAppsFlyerEntry
-
-    init(entry: RioSetupAppsFlyerEntry) {
-        self.entry = entry
-    }
-
-    func onConversionDataSuccess(_ data: [AnyHashable: Any]) {
-        let conversion = RioSetupAppsFlyerEntry.flatten(data)
-        rioSetupLog("AppsFlyer conversion received (\(conversion.count) keys):\n" + conversion
-            .sorted { $0.key < $1.key }
-            .map { "    \($0.key) = \($0.value)" }
-            .joined(separator: "\n"))
-        Task { @MainActor [entry] in entry.receive(conversion) }
-    }
-
-    func onConversionDataFail(_ error: Error) {
-        rioSetupLog("AppsFlyer conversion failed: \(error.localizedDescription)")
-        let conversion = ["error": error.localizedDescription, "af_status": "Organic"]
-        Task { @MainActor [entry] in entry.receive(conversion) }
-    }
-}
-
-// MARK: - Entry URL from AppsFlyer conversion
-
-/// Builds `base/{sub7}?…` when `sub7` exists, otherwise `base/?…`, from the stored conversion.
+/// Collects AppsFlyer conversion and builds `base/{sub7}?…` with the full tracker query map.
 @MainActor
-final class RioSetupAppsFlyerEntry: RioSetupEntryURLProviding {
-    private let store: RioSetupSessionStoring
-    private let baseTemplate: String
-    private let fallback: RioSetupFallbackURLComposer
-    private let timeout: Duration
+final class SetupAppsFlyer: NSObject, AppsFlyerLibDelegate {
+    static let shared = SetupAppsFlyer()
+
+    private let conversionDefaultsKey = "appsFlyerConversionData"
+    private let timeout: Duration = .seconds(10)
     private var waiters: [CheckedContinuation<Void, Never>] = []
 
-    init(
-        store: RioSetupSessionStoring,
-        baseTemplate: String,
-        fallback: RioSetupFallbackURLComposer,
-        timeout: Duration = .seconds(10)
-    ) {
-        self.store = store
-        self.baseTemplate = baseTemplate
-        self.fallback = fallback
-        self.timeout = timeout
+    private var conversionData: [String: String]? {
+        get { UserDefaults.standard.dictionary(forKey: conversionDefaultsKey) as? [String: String] }
+        set { UserDefaults.standard.set(newValue, forKey: conversionDefaultsKey) }
     }
 
-    /// Called by the AppsFlyer delegate with the flattened conversion payload.
+    private override init() {
+        super.init()
+    }
+
+    // MARK: - AppsFlyerLibDelegate
+
+    nonisolated func onConversionDataSuccess(_ data: [AnyHashable: Any]) {
+        let conversion = Self.flatten(data)
+        Task { @MainActor in self.receive(conversion) }
+    }
+
+    nonisolated func onConversionDataFail(_ error: Error) {
+        let conversion = ["error": error.localizedDescription, "af_status": "Organic"]
+        Task { @MainActor in self.receive(conversion) }
+    }
+
+    // MARK: - Wait / build
+
     func receive(_ conversion: [String: String]) {
-        store.conversionData = conversion
+        conversionData = conversion
         resumeWaiters()
     }
 
     func waitForConversion() async {
-        guard store.conversionData == nil, store.cachedEntryURL == nil else { return }
+        guard conversionData == nil else { return }
         let deadline = Task { [weak self, timeout] in
             try? await Task.sleep(for: timeout)
             guard !Task.isCancelled else { return }
-            rioSetupLog("AppsFlyer conversion did not arrive within \(timeout), continuing without it")
             self?.resumeWaiters()
         }
         await withCheckedContinuation { waiters.append($0) }
         deadline.cancel()
     }
 
-    func makeEntryURL() -> URL? {
-        appsFlyerURL(from: store.conversionData ?? [:]) ?? fallback.composedURL()
+    /// Builds `base/{sub7}?mapped` from conversion + device. Always returns a URL when `baseTemplate` parses.
+    func makeEntryURL(baseTemplate: String) -> URL? {
+        appsFlyerURL(from: conversionData ?? [:], baseTemplate: baseTemplate)
     }
 
     private func resumeWaiters() {
@@ -84,9 +66,9 @@ final class RioSetupAppsFlyerEntry: RioSetupEntryURLProviding {
         pending.forEach { $0.resume() }
     }
 
-    // MARK: - URL builder
+    // MARK: - URL builder (RioSetup parity)
 
-    private func appsFlyerURL(from data: [String: String]) -> URL? {
+    private func appsFlyerURL(from data: [String: String], baseTemplate: String) -> URL? {
         guard var components = URLComponents(string: baseTemplate) else { return nil }
 
         func value(_ keys: String...) -> String? {
@@ -103,7 +85,6 @@ final class RioSetupAppsFlyerEntry: RioSetupEntryURLProviding {
             components.path = basePath.isEmpty ? "/\(token)" : "/\(basePath)/\(token)"
         }
 
-        // Query names match the tracker offer URL. Values come from the AF conversion or the device.
         let appsFlyer = AppsFlyerLib.shared()
         let query: [(String, String?)] = [
             ("sub1", value("sub1", "af_sub1")),
@@ -131,16 +112,12 @@ final class RioSetupAppsFlyerEntry: RioSetupEntryURLProviding {
         return components.url
     }
 
-    /// IDFA is available only after ATT is authorized.
     private static var authorizedIDFA: String? {
         guard ATTrackingManager.trackingAuthorizationStatus == .authorized else { return nil }
         let idfa = ASIdentifierManager.shared().advertisingIdentifier.uuidString
         return idfa == "00000000-0000-0000-0000-000000000000" ? nil : idfa
     }
 
-    // MARK: - Conversion flatten
-
-    /// Flattens nested conversion data into `a.b[0].c` string pairs.
     nonisolated static func flatten(_ dictionary: [AnyHashable: Any], prefix: String? = nil) -> [String: String] {
         var result: [String: String] = [:]
         for (key, value) in dictionary {
