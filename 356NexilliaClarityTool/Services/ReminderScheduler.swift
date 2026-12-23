@@ -8,7 +8,7 @@ enum ReminderScheduler {
 
     static func sync(_ plan: LessonPlan) {
         cancel(plan.id)
-        guard !plan.isArchived, plan.reminderDate > Date() else { return }
+        guard !plan.isArchived, !plan.isCompleted, plan.reminderDate > Date() else { return }
         let content = UNMutableNotificationContent()
         content.title = plan.title
         content.body = "\(plan.subject.rawValue) · local reminder"
@@ -31,7 +31,7 @@ enum ReminderScheduler {
 
     static func resync(_ plans: [LessonPlan]) {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-        for plan in plans where !plan.isArchived {
+        for plan in plans where !plan.isArchived && !plan.isCompleted {
             sync(plan)
         }
     }

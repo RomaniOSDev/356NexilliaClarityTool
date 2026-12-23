@@ -38,6 +38,29 @@ final class SnapEditorViewModel: ObservableObject {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    /// Plain-text export of the current draft for Messages / Notes / Mail.
+    func shareText(linkedLessonTitle: String? = nil) -> String {
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let body = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        let tags = TagParser.parse(tagsText)
+
+        var lines: [String] = [
+            trimmedTitle.isEmpty ? "Untitled snap" : trimmedTitle,
+            "Subject: \(subject.rawValue)",
+        ]
+        if let linkedLessonTitle, !linkedLessonTitle.isEmpty {
+            lines.append("Linked lesson: \(linkedLessonTitle)")
+        }
+        if !tags.isEmpty {
+            lines.append("Tags: \(TagParser.joined(tags))")
+        }
+        if !body.isEmpty {
+            lines.append("")
+            lines.append(body)
+        }
+        return lines.joined(separator: "\n")
+    }
+
     func applyLinkedLesson(_ lesson: TaggedLesson?) {
         if let lesson {
             linkedLessonId = lesson.id

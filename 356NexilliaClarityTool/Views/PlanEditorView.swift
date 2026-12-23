@@ -139,6 +139,15 @@ struct PlanEditorView: View {
                     }
                     .tint(Color("AppPrimary"))
 
+                    Toggle(isOn: $model.isCompleted) {
+                        Text("Taught")
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .foregroundColor(Color("AppTextPrimary"))
+                    }
+                    .tint(Color("AppPrimary"))
+
+                    checklistSection
+
                     GlowFillButton(
                         title: model.isEditing ? "Update Plan" : "File Plan",
                         symbol: "doc.text.fill",
@@ -181,6 +190,7 @@ struct PlanEditorView: View {
                 }
                 .padding(20)
             }
+            .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.immediately)
             .editorKeyboardDone()
             .toolbar {
@@ -214,6 +224,84 @@ struct PlanEditorView: View {
     private var linkedLessonTitle: String? {
         guard let id = model.linkedLessonId else { return nil }
         return store.lesson(id: id)?.title
+    }
+
+    private var checklistSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("CHECKLIST")
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .tracking(0.6)
+                .foregroundColor(Color("AppTextSecondary"))
+
+            HStack(spacing: 8) {
+                ForEach(PlanChecklistPreset.allCases) { preset in
+                    Button {
+                        model.addChecklistItem(preset.rawValue)
+                    } label: {
+                        Text(preset.rawValue)
+                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .foregroundColor(Color("AppTextPrimary"))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(Color("AppSurface"))
+                            .overlay(Rectangle().stroke(Color("AppPrimary"), lineWidth: 1))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(model.checklist.count >= 12)
+                }
+            }
+
+            HStack(spacing: 8) {
+                TextField("Add a short item", text: $model.checklistDraft)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 16, weight: .medium, design: .rounded))
+                    .foregroundColor(Color("AppTextPrimary"))
+                    .tint(Color("AppPrimary"))
+                    .submitLabel(.done)
+                    .onSubmit { model.addChecklistItem() }
+                Button("Add") {
+                    model.addChecklistItem()
+                }
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .foregroundColor(Color("AppPrimary"))
+                .disabled(!model.canAddChecklistItem)
+            }
+            Rectangle()
+                .fill(Color("AppPrimary"))
+                .frame(height: 1.6)
+
+            ForEach(model.checklist) { item in
+                HStack(spacing: 10) {
+                    Button {
+                        model.toggleChecklistItem(item.id)
+                    } label: {
+                        Image(systemName: item.isDone ? "checkmark.square.fill" : "square")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(Color("AppPrimary"))
+                            .frame(width: 32, height: 32)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Text(item.title)
+                        .font(.system(size: 15, weight: .medium, design: .rounded))
+                        .foregroundColor(Color("AppTextPrimary"))
+                        .strikethrough(item.isDone, color: Color("AppTextSecondary"))
+                    Spacer(minLength: 0)
+                    Button {
+                        model.removeChecklistItem(item.id)
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundColor(Color("AppTextSecondary"))
+                            .frame(width: 32, height: 32)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
     }
 
     private func saveAndClose() {

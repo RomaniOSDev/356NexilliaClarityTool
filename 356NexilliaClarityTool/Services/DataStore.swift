@@ -74,8 +74,25 @@ final class DataStore: ObservableObject {
         activePlans.sorted { $0.reminderDate < $1.reminderDate }
     }
 
+    var openPlans: [LessonPlan] {
+        activePlans.filter { !$0.isCompleted }
+    }
+
+    var completedPlans: [LessonPlan] {
+        activePlans.filter(\.isCompleted)
+    }
+
     var revisionCount: Int {
-        activePlans.filter(\.needsRevision).count
+        openPlans.filter(\.needsRevision).count
+    }
+
+    /// Open plans whose reminder is today or already overdue.
+    var todayOpenPlans: [LessonPlan] {
+        let calendar = Calendar.current
+        let endOfToday = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: Date())) ?? Date()
+        return openPlans
+            .filter { $0.reminderDate < endOfToday }
+            .sorted { $0.reminderDate < $1.reminderDate }
     }
 
     var archivedCount: Int {
@@ -193,6 +210,13 @@ final class DataStore: ObservableObject {
         ReminderScheduler.cancel(plan.id)
     }
 
+    func setPlanCompleted(_ plan: LessonPlan, completed: Bool) {
+        var updated = plan
+        updated.isCompleted = completed
+        rememberUndo(.plan(plan), message: completed ? "Plan marked taught" : "Plan reopened")
+        upsertPlan(updated)
+    }
+
     func duplicateLesson(_ lesson: TaggedLesson) {
         upsertLesson(
             TaggedLesson(
@@ -227,6 +251,8 @@ final class DataStore: ObservableObject {
                 tags: plan.tags,
                 reminderDate: plan.reminderDate,
                 needsRevision: plan.needsRevision,
+                isCompleted: false,
+                checklist: plan.checklist.map { PlanChecklistItem(title: $0.title, isDone: false) },
                 subject: plan.subject,
                 linkedLessonId: plan.linkedLessonId
             )

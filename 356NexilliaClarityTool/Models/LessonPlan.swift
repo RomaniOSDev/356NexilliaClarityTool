@@ -54,6 +54,26 @@ enum PlanTemplate: String, CaseIterable, Identifiable {
     }
 }
 
+struct PlanChecklistItem: Identifiable, Codable, Equatable, Hashable {
+    var id: UUID
+    var title: String
+    var isDone: Bool
+
+    init(id: UUID = UUID(), title: String, isDone: Bool = false) {
+        self.id = id
+        self.title = title
+        self.isDone = isDone
+    }
+}
+
+enum PlanChecklistPreset: String, CaseIterable, Identifiable {
+    case handout = "Handout"
+    case homework = "Homework check"
+    case exitTicket = "Exit ticket"
+
+    var id: String { rawValue }
+}
+
 struct LessonPlan: Identifiable, Codable, Equatable, Hashable {
     var id: UUID
     var title: String
@@ -61,6 +81,8 @@ struct LessonPlan: Identifiable, Codable, Equatable, Hashable {
     var tags: [String]
     var reminderDate: Date
     var needsRevision: Bool
+    var isCompleted: Bool
+    var checklist: [PlanChecklistItem]
     var subject: Subject
     var linkedLessonId: UUID?
     var isArchived: Bool
@@ -72,6 +94,8 @@ struct LessonPlan: Identifiable, Codable, Equatable, Hashable {
         tags: [String],
         reminderDate: Date,
         needsRevision: Bool,
+        isCompleted: Bool = false,
+        checklist: [PlanChecklistItem] = [],
         subject: Subject,
         linkedLessonId: UUID? = nil,
         isArchived: Bool = false
@@ -82,6 +106,8 @@ struct LessonPlan: Identifiable, Codable, Equatable, Hashable {
         self.tags = tags
         self.reminderDate = reminderDate
         self.needsRevision = needsRevision
+        self.isCompleted = isCompleted
+        self.checklist = checklist
         self.subject = subject
         self.linkedLessonId = linkedLessonId
         self.isArchived = isArchived
@@ -95,10 +121,18 @@ struct LessonPlan: Identifiable, Codable, Equatable, Hashable {
         tags = try container.decode([String].self, forKey: .tags)
         reminderDate = try container.decode(Date.self, forKey: .reminderDate)
         needsRevision = try container.decode(Bool.self, forKey: .needsRevision)
+        isCompleted = try container.decodeIfPresent(Bool.self, forKey: .isCompleted) ?? false
+        checklist = try container.decodeIfPresent([PlanChecklistItem].self, forKey: .checklist) ?? []
         subject = try container.decode(Subject.self, forKey: .subject)
         linkedLessonId = try container.decodeIfPresent(UUID.self, forKey: .linkedLessonId)
         isArchived = try container.decodeIfPresent(Bool.self, forKey: .isArchived) ?? false
     }
 
     var urgency: ReminderUrgency { ReminderUrgency.of(reminderDate) }
+
+    var checklistProgress: String? {
+        guard !checklist.isEmpty else { return nil }
+        let done = checklist.filter(\.isDone).count
+        return "\(done)/\(checklist.count) checked"
+    }
 }

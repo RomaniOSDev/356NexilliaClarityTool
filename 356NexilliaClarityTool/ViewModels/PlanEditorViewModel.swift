@@ -7,6 +7,9 @@ final class PlanEditorViewModel: ObservableObject {
     @Published var tagsText: String
     @Published var reminderDate: Date
     @Published var needsRevision: Bool
+    @Published var isCompleted: Bool
+    @Published var checklist: [PlanChecklistItem]
+    @Published var checklistDraft: String
     @Published var subject: Subject
     @Published var linkedLessonId: UUID?
 
@@ -22,6 +25,9 @@ final class PlanEditorViewModel: ObservableObject {
             tagsText = TagParser.joined(plan.tags)
             reminderDate = plan.reminderDate
             needsRevision = plan.needsRevision
+            isCompleted = plan.isCompleted
+            checklist = plan.checklist
+            checklistDraft = ""
             subject = plan.subject
             linkedLessonId = plan.linkedLessonId
             isArchived = plan.isArchived
@@ -33,6 +39,9 @@ final class PlanEditorViewModel: ObservableObject {
             tagsText = ""
             reminderDate = Date()
             needsRevision = false
+            isCompleted = false
+            checklist = []
+            checklistDraft = ""
             subject = .math
             linkedLessonId = nil
             isArchived = false
@@ -42,6 +51,10 @@ final class PlanEditorViewModel: ObservableObject {
 
     var canSave: Bool {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var canAddChecklistItem: Bool {
+        !checklistDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && checklist.count < 12
     }
 
     /// Plain-text export of the current draft for Messages / Notes / Mail.
@@ -56,6 +69,9 @@ final class PlanEditorViewModel: ObservableObject {
             "Subject: \(subject.rawValue)",
             "Reminder: \(reminder)",
         ]
+        if isCompleted {
+            lines.append("Taught: yes")
+        }
         if needsRevision {
             lines.append("Needs revision: yes")
         }
@@ -64,6 +80,13 @@ final class PlanEditorViewModel: ObservableObject {
         }
         if !tags.isEmpty {
             lines.append("Tags: \(TagParser.joined(tags))")
+        }
+        if !checklist.isEmpty {
+            lines.append("Checklist:")
+            for item in checklist {
+                let mark = item.isDone ? "x" : " "
+                lines.append("- [\(mark)] \(item.title)")
+            }
         }
         if !body.isEmpty {
             lines.append("")
@@ -97,6 +120,30 @@ final class PlanEditorViewModel: ObservableObject {
         }
     }
 
+    func addChecklistItem(_ rawTitle: String? = nil) {
+        let source = rawTitle ?? checklistDraft
+        let trimmed = source.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, checklist.count < 12 else { return }
+        let exists = checklist.contains { $0.title.compare(trimmed, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }
+        guard !exists else {
+            if rawTitle == nil { checklistDraft = "" }
+            return
+        }
+        checklist.append(PlanChecklistItem(title: trimmed))
+        if rawTitle == nil {
+            checklistDraft = ""
+        }
+    }
+
+    func toggleChecklistItem(_ id: UUID) {
+        guard let index = checklist.firstIndex(where: { $0.id == id }) else { return }
+        checklist[index].isDone.toggle()
+    }
+
+    func removeChecklistItem(_ id: UUID) {
+        checklist.removeAll { $0.id == id }
+    }
+
     func commit(to store: DataStore) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
@@ -110,6 +157,8 @@ final class PlanEditorViewModel: ObservableObject {
             tags: TagParser.parse(tagsText),
             reminderDate: reminderDate,
             needsRevision: needsRevision,
+            isCompleted: isCompleted,
+            checklist: checklist,
             subject: subject,
             linkedLessonId: linkedLessonId,
             isArchived: isArchived

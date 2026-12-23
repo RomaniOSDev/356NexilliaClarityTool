@@ -77,6 +77,27 @@ struct SnapEditorView: View {
                         saveAndClose()
                     }
 
+                    ShareLink(
+                        item: model.shareText(linkedLessonTitle: linkedLessonTitle),
+                        subject: Text(model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            ? "Lesson snap"
+                            : model.title),
+                        message: Text("Lesson snap")
+                    ) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "square.and.arrow.up")
+                            Text("Share as text")
+                        }
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .foregroundColor(Color("AppPrimary"))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .overlay(Rectangle().stroke(Color("AppPrimary"), lineWidth: 1))
+                        .contentShape(Rectangle())
+                    }
+                    .disabled(model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .opacity(model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.45 : 1)
+
                     if model.isEditing, let snap {
                         Button("Archive idea") {
                             store.archiveSnap(snap)
@@ -90,6 +111,7 @@ struct SnapEditorView: View {
                 }
                 .padding(20)
             }
+            .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.immediately)
             .editorKeyboardDone()
             .toolbar {
@@ -97,7 +119,18 @@ struct SnapEditorView: View {
                     Button("Close") { closeEditor() }
                         .foregroundColor(Color("AppPrimary"))
                 }
-                ToolbarItem(placement: .confirmationAction) {
+                ToolbarItemGroup(placement: .confirmationAction) {
+                    ShareLink(
+                        item: model.shareText(linkedLessonTitle: linkedLessonTitle),
+                        subject: Text(model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            ? "Lesson snap"
+                            : model.title)
+                    ) {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .disabled(model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .foregroundColor(Color("AppPrimary"))
+
                     Button("Save") { saveAndClose() }
                         .foregroundColor(Color("AppPrimary"))
                         .disabled(model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -107,6 +140,11 @@ struct SnapEditorView: View {
             .plannerScreenBackground()
             .background(RuledNotebookCanvas().allowsHitTesting(false))
         }
+    }
+
+    private var linkedLessonTitle: String? {
+        guard let id = model.linkedLessonId else { return nil }
+        return store.lesson(id: id)?.title
     }
 
     private func saveAndClose() {

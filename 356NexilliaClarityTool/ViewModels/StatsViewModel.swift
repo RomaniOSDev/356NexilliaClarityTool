@@ -76,7 +76,7 @@ final class StatsViewModel: ObservableObject {
         }
         activity = points
 
-        let futurePlans = store.activePlans
+        let futurePlans = store.openPlans
             .filter { $0.reminderDate >= today }
             .sorted { $0.reminderDate < $1.reminderDate }
         upcoming = Array(futurePlans.prefix(6))

@@ -23,7 +23,7 @@ final class BoardViewModel: ObservableObject {
             let lessonHits = store.activeLessons.filter { $0.subject == subject }
             let snapHits = store.activeSnaps.filter { store.resolvedSubject(for: $0) == subject }
             let planHits = store.activePlans.filter { store.resolvedSubject(for: $0) == subject }
-            let revisions = planHits.filter(\.needsRevision).count
+            let revisions = planHits.filter { $0.needsRevision && !$0.isCompleted }.count
             var titles: [String] = []
             titles.append(contentsOf: lessonHits.map(\.title))
             titles.append(contentsOf: snapHits.map(\.title))
